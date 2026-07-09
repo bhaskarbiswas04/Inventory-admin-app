@@ -24,9 +24,9 @@ const RemainingItemsPage = () => {
 
   return (
     <div>
-      <h1>Savings Page</h1>
+      <h1>Remaining Items in Inventory</h1>
 
-      <h3>Total Savings : {totalRemainingItems}</h3>
+      <h3>Inventory Total : {totalRemainingItems}</h3>
     </div>
   );
 };
