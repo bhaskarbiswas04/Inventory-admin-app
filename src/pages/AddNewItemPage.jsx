@@ -1,9 +1,9 @@
 import { useState } from "react";
-// import { useDispatch } from "react-redux";
-// import { addEntry, addExpense } from "../redux/actions";
+import { useDispatch } from "react-redux";
+import { addEntry, addRemovedItems } from "../redux/actions";
 
 function AddNewItem() {
-//   const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const [itemName, setItemName] = useState("");
   const [quantity, setQuantity] = useState("");
   const [entryType, setEntryType] = useState("Income");
@@ -11,27 +11,27 @@ function AddNewItem() {
   const handleAddEntry = (e) => {
     e.preventDefault();
 
-    // if (entryType === "income") {
-    //   dispatch(
-    //     addEntry({
-    //       itemName,
-    //       quantity: parseFloat(quantity),
-    //       entryType,
-    //     }),
-    //   );
-    // } else {
-    //   dispatch(
-    //     addExpense({
-    //       itemName,
-    //       quantity: parseFloat(quantity),
-    //       entryType,
-    //     }),
-    //   );
-    // }
+    if (entryType === "addToStorage") {
+      dispatch(
+        addEntry({
+          itemName,
+          quantity: parseFloat(quantity),
+          entryType,
+        }),
+      );
+    } else {
+      dispatch(
+        addRemovedItems({
+          itemName,
+          quantity: parseFloat(quantity),
+          entryType,
+        }),
+      );
+    }
 
     setItemName("");
     setQuantity("");
-    setEntryType("Add to storage");
+    setEntryType("addToStorage");
   };
 
   return (
@@ -40,13 +40,13 @@ function AddNewItem() {
       <form>
         <input
           type="text"
-          placeholder="Description"
+          placeholder="Item Name"
           value={itemName}
           onChange={(e) => setItemName(e.target.value)}
         />
         <input
           type="number"
-          placeholder="Amount"
+          placeholder="Quantity"
           value={quantity}
           onChange={(e) => setQuantity(e.target.value)}
         />

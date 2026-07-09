@@ -1,5 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import AddNewItemPage from "./pages/AddNewItemPage";
+import InventoryPage from "./pages/InventoryPage";
+import RemovedItemsPage from "./pages/RemovedItemsPage";
+import RemainingItemsPage from "./pages/RemainingItemsPage";
 import "./App.css";
 
 function App() {
@@ -28,9 +31,9 @@ function App() {
           {/* Declarative Route mapping handles path rendering */}
           <Routes>
             <Route path="/" element={<AddNewItemPage />} />
-            {/* <Route path="/income" element={<IncomePage />} />
-            <Route path="/expense" element={<ExpensePage />} />
-            <Route path="/savings" element={<SavingsPage />} /> */}
+            <Route path="/inventory" element={<InventoryPage />} />
+            <Route path="/removed-items" element={<RemovedItemsPage />} />
+            <Route path="/remaining-items" element={<RemainingItemsPage />} />
           </Routes>
         </div>
       </div>
